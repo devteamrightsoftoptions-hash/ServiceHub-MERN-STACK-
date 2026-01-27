@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Poppins:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 10% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 10% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 10% 12%;
+    --primary: 188 72% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 188 48% 83%;
+    --secondary-foreground: 200 50% 18%;
+    --tertiary: 22 78% 54%;
+    --tertiary-foreground: 0 0% 100%;
+    --muted: 210 20% 98%;
+    --muted-foreground: 210 10% 47%;
+    --accent: 188 48% 83%;
+    --accent-foreground: 200 50% 18%;
+    --destructive: 4 73% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 155 58% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 39 86% 52%;
+    --warning-foreground: 0 0% 100%;
+    --border: 210 14% 89%;
+    --input: 210 14% 89%;
+    --ring: 188 72% 30%;
+    --radius: 12px;
+    
+    --color-gray-50: 210 20% 98%;
+    --color-gray-100: 210 16% 94%;
+    --color-gray-200: 210 14% 89%;
+    --color-gray-300: 210 11% 75%;
+    --color-gray-400: 210 10% 60%;
+    --color-gray-500: 210 9% 47%;
+    --color-gray-600: 210 10% 35%;
+    --color-gray-700: 210 12% 25%;
+    --color-gray-800: 210 14% 15%;
+    --color-gray-900: 210 18% 9%;
+    
+    --font-sans: "Nunito Sans", sans-serif;
+    --font-heading: "Poppins", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply text-foreground;
+  }
+  
+  p, span, div, a {
+    @apply text-foreground;
+  }
+}
