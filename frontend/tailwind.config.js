@@ -75,8 +75,8 @@ module.exports = {
         sm: "8px",
       },
       fontFamily: {
-        sans: ['"Nunito Sans"', 'sans-serif'],
-        heading: ['Poppins', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       spacing: {

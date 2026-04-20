@@ -8,4 +8,4 @@ export const connectDB = async () => {
     console.log("DB Error:", error.message);
   }
 };
-export default connectDB
+export default connectDB;

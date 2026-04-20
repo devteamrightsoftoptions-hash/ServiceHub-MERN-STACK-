@@ -28,7 +28,7 @@
 //             Select how you want to use ServiceHub
 //           </p>
 //         </div>
-        
+
 //         <div className="grid md:grid-cols-2 gap-6">
 //           <Card
 //             className="bg-background text-foreground cursor-pointer transition-transform hover:scale-105 border-2 border-border hover:border-primary"
@@ -116,14 +116,14 @@ export default function RoleSelectionPage() {
   const handleRoleSelection = (role) => {
     selectRole(role);
     if (role === 'customer') {
-      navigate('/user/home');
+      navigate('/');
     } else {
       navigate('/worker/profile');
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#f0f4f8] flex items-center justify-center p-4">
       <div className="w-full max-w-4xl">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-heading font-bold text-foreground mb-2">

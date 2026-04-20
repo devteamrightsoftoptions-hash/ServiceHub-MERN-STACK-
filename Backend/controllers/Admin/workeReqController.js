@@ -1,5 +1,6 @@
-import AdminManagedData from "../models/AdminManagedData.js";
-import Worker from "../models/Worker.js";
+import Category from "../../models/Admin/categoryModel.js";
+import WorkerVerification from "../../models/Admin/workeReqModel.js";
+import Worker from "../../models/Worker/profileModel.js";
 
 /* ======================
    CATEGORY MANAGEMENT
@@ -7,14 +8,13 @@ import Worker from "../models/Worker.js";
 
 // Get all categories
 export const getCategories = async (req, res) => {
-  const categories = await AdminManagedData.find({ type: "category" });
+  const categories = await Category.find();
   res.json(categories);
 };
 
 // Create category
 export const createCategory = async (req, res) => {
-  const category = await AdminManagedData.create({
-    type: "category",
+  const category = await Category.create({
     name: req.body.name,
   });
 
@@ -23,7 +23,7 @@ export const createCategory = async (req, res) => {
 
 // Update category
 export const updateCategory = async (req, res) => {
-  const updated = await AdminManagedData.findByIdAndUpdate(
+  const updated = await Category.findByIdAndUpdate(
     req.params.id,
     { name: req.body.name },
     { new: true }
@@ -34,7 +34,7 @@ export const updateCategory = async (req, res) => {
 
 // Delete category
 export const deleteCategory = async (req, res) => {
-  await AdminManagedData.findByIdAndDelete(req.params.id);
+  await Category.findByIdAndDelete(req.params.id);
   res.json({ message: "Category deleted" });
 };
 
@@ -44,33 +44,44 @@ export const deleteCategory = async (req, res) => {
 
 // Get pending workers
 export const getPendingWorkers = async (req, res) => {
-  const workers = await Worker.find({ verificationStatus: "pending" })
-    .populate("user", "name email");
+  const workers = await WorkerVerification.find({ verificationStatus: "pending" })
+    .populate("workerId")
+    .populate("workerId.user", "name email");
 
   res.json(workers);
 };
 
 // Approve worker
 export const approveWorker = async (req, res) => {
-  const worker = await Worker.findById(req.params.id);
+  const workerVerification = await WorkerVerification.findById(req.params.id);
+  
+  if (!workerVerification) {
+    return res.status(404).json({ message: "Worker verification not found" });
+  }
 
-  worker.verificationStatus = "approved";
-  worker.isVerified = true;
+  workerVerification.verificationStatus = "approved";
+  await workerVerification.save();
 
-  await worker.save();
+  // Also update the Worker model
+  await Worker.findByIdAndUpdate(workerVerification.workerId, { isVerified: true });
 
   res.json({ message: "Worker approved" });
 };
 
 // Reject worker
 export const rejectWorker = async (req, res) => {
-  const worker = await Worker.findById(req.params.id);
+  const workerVerification = await WorkerVerification.findById(req.params.id);
+  
+  if (!workerVerification) {
+    return res.status(404).json({ message: "Worker verification not found" });
+  }
 
-  worker.verificationStatus = "rejected";
-  worker.isVerified = false;
-  worker.rejectionReason = req.body.reason;
+  workerVerification.verificationStatus = "rejected";
+  workerVerification.rejectionReason = req.body.reason;
+  await workerVerification.save();
 
-  await worker.save();
+  // Also update the Worker model
+  await Worker.findByIdAndUpdate(workerVerification.workerId, { isVerified: false });
 
   res.json({ message: "Worker rejected" });
 };

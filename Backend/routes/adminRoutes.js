@@ -4,25 +4,30 @@ import express from "express";
    CONTROLLERS
    ======================= */
 import {
-  getCategories,
-  createCategory,
-  updateCategory,
-  deleteCategory,
-  getPendingWorkers,
-  approveWorker,
-  rejectWorker,
-} from "../controllers/adminController.js";
+   getCategories,
+   createCategory,
+   updateCategory,
+   deleteCategory,
+} from "../controllers/Admin/categoryController.js";
 
 import {
-  getAllBookings,
-  cancelBooking,
-  refundBooking,
+   getPendingWorkers,
+   approveWorker,
+   rejectWorker,
+} from "../controllers/Admin/workeReqController.js";
+
+import {
+   getAllBookings,
+   getBookingStats,
+   cancelBooking,
+   refundBooking,
 } from "../controllers/Admin/bookingController.js";
 
 import {
-  getUsers,
-  getUserStats,
-  suspendUser,
+   getUsers,
+   getUserStats,
+   suspendUser,
+   getAllWorkers,
 } from "../controllers/Admin/usersController.js";
 
 /* =======================
@@ -39,7 +44,7 @@ const router = express.Router();
 /* =======================
    CATEGORY ROUTES
    ======================= */
-router.get("/categories", authMiddleware, adminMiddleware, getCategories);
+router.get("/categories", getCategories);
 router.post("/categories", authMiddleware, adminMiddleware, createCategory);
 router.put("/categories/:id", authMiddleware, adminMiddleware, updateCategory);
 router.delete("/categories/:id", authMiddleware, adminMiddleware, deleteCategory);
@@ -56,12 +61,14 @@ router.put("/workers/:id/reject", authMiddleware, adminMiddleware, rejectWorker)
    ======================= */
 router.get("/users", authMiddleware, adminMiddleware, getUsers);
 router.get("/users/stats", authMiddleware, adminMiddleware, getUserStats);
+router.get("/workers", authMiddleware, adminMiddleware, getAllWorkers);
 router.put("/users/:id/suspend", authMiddleware, adminMiddleware, suspendUser);
 
 /* =======================
    BOOKING ROUTES
    ======================= */
 router.get("/bookings", authMiddleware, adminMiddleware, getAllBookings);
+router.get("/bookings/stats", authMiddleware, adminMiddleware, getBookingStats);
 router.put("/bookings/:id/cancel", authMiddleware, adminMiddleware, cancelBooking);
 router.put("/bookings/:id/refund", authMiddleware, adminMiddleware, refundBooking);
 

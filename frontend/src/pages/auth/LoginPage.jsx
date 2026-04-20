@@ -1,152 +1,11 @@
-// import { useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-// import { Button } from '@/components/ui/button';
-// import { Input } from '@/components/ui/input';
-// import { Label } from '@/components/ui/label';
-// import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-// import { useAuthStore } from '@/stores/authStore';
-// import { useToast } from '@/hooks/use-toast';
-
-// export default function LoginPage() {
-//   const navigate = useNavigate();
-//   const { toast } = useToast();
-//   const login = useAuthStore((state) => state.login);
-  
-//   const [formData, setFormData] = useState({
-//     email: '',
-//     password: '',
-//   });
-  
-//   const [errors, setErrors] = useState<Record<string, string>>({});
-//   const [loading, setLoading] = useState(false);
-
-//   const handleSubmit = async (e: React.FormEvent) => {
-//     e.preventDefault();
-//     setErrors({});
-    
-//     // Validation
-//     const newErrors: Record<string, string> = {};
-//     if (!formData.email) newErrors.email = 'Email is required';
-//     if (!formData.password) newErrors.password = 'Password is required';
-    
-//     if (Object.keys(newErrors).length > 0) {
-//       setErrors(newErrors);
-//       return;
-//     }
-    
-//     setLoading(true);
-//     try {
-//       await login(formData.email, formData.password, 'customer');
-//       toast({
-//         title: 'Login successful',
-//         description: 'Welcome back!',
-//       });
-//       navigate('/user/home');
-//     } catch (error) {
-//       toast({
-//         title: 'Login failed',
-//         description: 'Invalid credentials',
-//         variant: 'destructive',
-//       });
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-//       <Card className="w-full max-w-md bg-background text-foreground">
-//         <CardHeader className="space-y-1">
-//           <CardTitle className="text-2xl font-heading text-center text-foreground">
-//             Welcome back
-//           </CardTitle>
-//           <CardDescription className="text-center text-muted-foreground">
-//             Sign in to your account
-//           </CardDescription>
-//         </CardHeader>
-//         <CardContent>
-//           <form onSubmit={handleSubmit} className="space-y-4">
-//             <div className="space-y-2">
-//               <Label htmlFor="email" className="text-foreground">Email</Label>
-//               <Input
-//                 id="email"
-//                 type="email"
-//                 placeholder="john@example.com"
-//                 value={formData.email}
-//                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-//                 className="bg-background text-foreground border-border"
-//               />
-//               {errors.email && (
-//                 <p className="text-sm text-destructive">{errors.email}</p>
-//               )}
-//             </div>
-            
-//             <div className="space-y-2">
-//               <Label htmlFor="password" className="text-foreground">Password</Label>
-//               <Input
-//                 id="password"
-//                 type="password"
-//                 value={formData.password}
-//                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-//                 className="bg-background text-foreground border-border"
-//               />
-//               {errors.password && (
-//                 <p className="text-sm text-destructive">{errors.password}</p>
-//               )}
-//             </div>
-            
-//             <Button
-//               type="submit"
-//               className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-//               disabled={loading}
-//             >
-//               {loading ? 'Signing in...' : 'Sign in'}
-//             </Button>
-//           </form>
-          
-//           <div className="mt-6 space-y-4">
-//             <div className="relative">
-//               <div className="absolute inset-0 flex items-center">
-//                 <span className="w-full border-t border-border" />
-//               </div>
-//               <div className="relative flex justify-center text-xs uppercase">
-//                 <span className="bg-background px-2 text-muted-foreground">Or</span>
-//               </div>
-//             </div>
-            
-//             <Button
-//               type="button"
-//               variant="outline"
-//               className="w-full bg-background text-foreground border-border hover:bg-secondary hover:text-secondary-foreground"
-//               onClick={() => navigate('/register')}
-//             >
-//               Create new account
-//             </Button>
-            
-//             <div className="text-center">
-//               <button
-//                 onClick={() => navigate('/admin/login')}
-//                 className="text-sm text-primary hover:underline cursor-pointer"
-//               >
-//                 Admin login
-//               </button>
-//             </div>
-//           </div>
-//         </CardContent>
-//       </Card>
-//     </div>
-//   );
-// }
-
-
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuthStore } from '@/stores/authStore';
 import { useToast } from '@/hooks/use-toast';
+import { Mail, Lock, ArrowRight, ShieldCheck, User, Hammer, Loader2, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -160,14 +19,15 @@ export default function LoginPage() {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
 
     const newErrors = {};
-    if (!formData.email) newErrors.email = 'Email is required';
-    if (!formData.password) newErrors.password = 'Password is required';
+    if (!formData.email) newErrors.email = 'Email required';
+    if (!formData.password) newErrors.password = 'Password required';
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -176,16 +36,22 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      await login(formData.email, formData.password, 'customer');
+      const data = await login(formData.email, formData.password, 'customer');
+
       toast({
-        title: 'Login successful',
-        description: 'Welcome back!',
+        title: 'Authentication Success',
+        description: `Welcome back, ${data.user?.username || 'User'}!`,
       });
-      navigate('/user/home');
+
+      const role = data.user?.role || data.role;
+      if (role === 'worker') navigate('/worker/profile');
+      else if (role === 'admin') navigate('/admin');
+      else navigate('/');
+
     } catch (error) {
       toast({
-        title: 'Login failed',
-        description: 'Invalid credentials',
+        title: 'Authentication Failed',
+        description: error.message || 'Verification unsuccessful.',
         variant: 'destructive',
       });
     } finally {
@@ -194,82 +60,137 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md bg-background text-foreground">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-heading text-center text-foreground">
-            Welcome back
-          </CardTitle>
-          <CardDescription className="text-center text-muted-foreground">
-            Sign in to your account
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="john@example.com"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="bg-background text-foreground border-border"
-              />
-              {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
-            </div>
+    <div className="min-h-screen bg-gradient-to-br from-[#eef2ff] via-[#f8fafc] to-[#e0f2fe] flex items-center justify-center p-6">
 
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-foreground">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="bg-background text-foreground border-border"
-              />
-              {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
-            </div>
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 bg-white rounded-[2.5rem] shadow-2xl overflow-hidden">
 
-            <Button
-              type="submit"
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-              disabled={loading}
-            >
-              {loading ? 'Signing in...' : 'Sign in'}
-            </Button>
-          </form>
+        {/* LEFT SIDE */}
+        <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-[#1e1b4b] to-[#312e81] text-white">
 
-          <div className="mt-6 space-y-4">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-border" />
+          <div>
+            <Link to="/" className="text-3xl font-black flex items-center gap-2">
+              <div className="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center">
+                <ShieldCheck className="w-6 h-6 text-white" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">Or</span>
+              ServiceHub
+            </Link>
+          </div>
+
+          <div className="space-y-6">
+            <h2 className="text-5xl font-black leading-tight">
+              The Professional <br />
+              <span className="text-indigo-300 italic">Standard</span>
+            </h2>
+
+            <p className="text-indigo-200">
+              Connect with trusted professionals across India.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 pt-6">
+              <div className="p-4 bg-white/10 rounded-xl">
+                <p className="text-2xl font-bold">15k+</p>
+                <p className="text-xs text-indigo-200">Workers</p>
               </div>
-            </div>
-
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full bg-background text-foreground border-border hover:bg-secondary hover:text-secondary-foreground"
-              onClick={() => navigate('/register')}
-            >
-              Create new account
-            </Button>
-
-            <div className="text-center">
-              <button
-                onClick={() => navigate('/admin/login')}
-                className="text-sm text-primary hover:underline cursor-pointer"
-              >
-                Admin login
-              </button>
+              <div className="p-4 bg-white/10 rounded-xl">
+                <p className="text-2xl font-bold">4.9★</p>
+                <p className="text-xs text-indigo-200">Rating</p>
+              </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+
+          <p className="text-xs text-indigo-300 text-center">
+            Empowering local labor
+          </p>
+        </div>
+
+        {/* RIGHT SIDE */}
+        <div className="p-8 md:p-16 flex flex-col justify-center">
+
+          <div className="mb-10">
+            <h3 className="text-3xl font-bold text-gray-800 mb-2">
+              Welcome Back 👋
+            </h3>
+            <p className="text-gray-500">
+              Login to continue your journey
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+
+            {/* EMAIL */}
+            <div>
+              <Label>Email</Label>
+              <div className="relative mt-1">
+                <Mail className="absolute left-3 top-4 text-gray-400 w-5" />
+                <Input
+                  type="email"
+                  placeholder="Enter email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="pl-10 h-12"
+                />
+              </div>
+              {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
+            </div>
+
+            {/* PASSWORD */}
+            <div>
+              <Label>Password</Label>
+              <div className="relative mt-1">
+                <Lock className="absolute left-3 top-4 text-gray-400 w-5" />
+                <Input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter password"
+                  value={formData.password}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  className="pl-10 h-12 pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-4 text-gray-400 hover:text-indigo-600 transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              {errors.password && <p className="text-red-500 text-xs">{errors.password}</p>}
+            </div>
+
+            {/* BUTTON */}
+            <Button
+              type="submit"
+              className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="animate-spin mr-2" /> Loading...
+                </>
+              ) : (
+                <>
+                  Login <ArrowRight className="ml-2 w-4" />
+                </>
+              )}
+            </Button>
+
+          </form>
+
+          {/* REGISTER */}
+          <div className="mt-8 grid grid-cols-2 gap-4">
+            <Button variant="outline" onClick={() => navigate('/register')}>
+              <User className="mr-2 w-4" /> Customer
+            </Button>
+            <Button variant="outline" onClick={() => navigate('/register')}>
+              <Hammer className="mr-2 w-4" /> Worker
+            </Button>
+          </div>
+
+          <p className="text-center text-sm mt-6">
+            Admin? <Link to="/admin/login" className="text-indigo-600 font-semibold">Login here</Link>
+          </p>
+
+        </div>
+      </div>
     </div>
   );
 }

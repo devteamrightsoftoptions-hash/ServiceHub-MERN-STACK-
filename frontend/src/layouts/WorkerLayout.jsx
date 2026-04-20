@@ -1,5 +1,5 @@
 import { Outlet, NavLink } from 'react-router-dom';
-import { UserIcon, BriefcaseIcon, CalendarIcon, ActivityIcon, MenuIcon, XIcon } from 'lucide-react';
+import { UserIcon, BriefcaseIcon, CalendarIcon, ActivityIcon, MenuIcon, XIcon, CheckCircleIcon, StarIcon, MessageCircle, Megaphone } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/stores/authStore';
@@ -16,10 +16,13 @@ export default function WorkerLayout() {
   const { user, logout } = useAuthStore();
 
   const navItems = [
+    { to: '/worker/status', icon: ActivityIcon, label: 'Dashboard' },
     { to: '/worker/profile', icon: UserIcon, label: 'Profile' },
     { to: '/worker/requests', icon: BriefcaseIcon, label: 'Job Requests' },
+    { to: '/worker/chat', icon: MessageCircle, label: 'Messages' },
     { to: '/worker/availability', icon: CalendarIcon, label: 'Availability' },
-    { to: '/worker/status', icon: ActivityIcon, label: 'Status' },
+    { to: '/worker/history', icon: CheckCircleIcon, label: 'History & Warnings' },
+    { to: '/worker/ratings', icon: StarIcon, label: 'Ratings' },
   ];
 
   return (
@@ -32,17 +35,16 @@ export default function WorkerLayout() {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Worker Dashboard</p>
         </div>
-        
+
         <nav className="flex-1 p-4 space-y-2">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-foreground hover:bg-secondary hover:text-secondary-foreground'
+                `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors cursor-pointer ${isActive
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-foreground hover:bg-secondary hover:text-secondary-foreground'
                 }`
               }
             >
@@ -72,7 +74,7 @@ export default function WorkerLayout() {
                 <XIcon className="w-5 h-5" strokeWidth={1.5} />
               </Button>
             </div>
-            
+
             <nav className="p-4 space-y-2">
               {navItems.map((item) => (
                 <NavLink
@@ -80,10 +82,9 @@ export default function WorkerLayout() {
                   to={item.to}
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-secondary hover:text-secondary-foreground'
+                    `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors cursor-pointer ${isActive
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-foreground hover:bg-secondary hover:text-secondary-foreground'
                     }`
                   }
                 >
